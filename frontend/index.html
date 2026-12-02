@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b10">
+  <meta name="description" content="Discover your next favorite film with CineMatch.">
+  <title>CineMatch — Movie Discovery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="CineMatch home"><span class="brand-mark">C</span> CINE<span>MATCH</span></a>
+    <nav aria-label="Main navigation">
+      <a href="#discover">Discover</a><a href="#genres">Genres</a><a href="#top-rated">Top rated</a>
+    </nav>
+    <a class="nav-cta" href="#discover">Find a movie <span>↗</span></a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span> YOUR NEXT MOVIE NIGHT STARTS HERE</p>
+        <h1>Stories worth<br><em>staying in</em> for.</h1>
+        <p class="hero-description">A little inspiration for your next great watch. Explore films, follow your favorite genres and find something unforgettable.</p>
+        <a class="primary-button" href="#discover">Explore the collection <span>→</span></a>
+        <div class="hero-meta"><span class="live-dot"></span> <span id="movie-count">Loading collection…</span><span class="meta-divider"></span> Curated for movie lovers</div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="poster poster-back"><img src="https://image.tmdb.org/t/p/w500/8tZYtuWezp8JbcsvHYO0O46tFbo.jpg" alt=""></div>
+        <div class="poster poster-mid"><img src="https://image.tmdb.org/t/p/w500/oYuLEt3zVCKq57qu2F8dT7NIa6f.jpg" alt=""></div>
+        <div class="poster poster-front"><img src="https://image.tmdb.org/t/p/w500/qJ2tW6WMUDux911r6m7haRef0WH.jpg" alt=""></div>
+        <div class="art-glow"></div><div class="floating-note">TONIGHT'S<br><b>FEATURE</b><span>✦</span></div>
+      </div>
+    </section>
+
+    <section class="search-panel" id="discover">
+      <div><p class="eyebrow">THE COLLECTION</p><h2>Find your next favorite</h2></div>
+      <form id="search-form" class="search-box" role="search">
+        <span class="search-icon">⌕</span><input id="search-input" type="search" placeholder="Search movies by title…" aria-label="Search movies">
+        <button type="submit">Search</button>
+      </form>
+    </section>
+
+    <section class="genre-section" id="genres">
+      <div class="section-heading"><div><p class="eyebrow">PICK YOUR MOOD</p><h2>Browse by genre</h2></div><button class="text-button" id="clear-filter">View all movies ↗</button></div>
+      <div id="genre-list" class="genre-list"><span class="muted">Loading genres…</span></div>
+    </section>
+
+    <section class="movie-section">
+      <div class="section-heading"><div><p class="eyebrow" id="results-eyebrow">HANDPICKED FOR YOU</p><h2 id="results-title">Explore all movies</h2></div><span class="result-count" id="result-count"></span></div>
+      <div id="movie-grid" class="movie-grid" aria-live="polite"><div class="loading">Loading the collection<span>…</span></div></div>
+    </section>
+
+    <section class="top-section" id="top-rated">
+      <div class="section-heading"><div><p class="eyebrow">THE CROWD HAS SPOKEN</p><h2>Top rated picks</h2></div><span class="subtle">Highest-rated films in the collection</span></div>
+      <div id="top-grid" class="top-grid"><div class="loading">Finding the favorites…</div></div>
+    </section>
+  </main>
+
+  <footer><a class="brand" href="#"><span class="brand-mark">C</span> CINE<span>MATCH</span></a><p>Made for the love of movies. <span>✦</span></p><small>Movie information and poster artwork are provided by their respective sources.</small></footer>
+
+  <dialog id="movie-dialog" class="movie-dialog">
+    <button class="dialog-close" id="dialog-close" aria-label="Close details">×</button>
+    <div id="dialog-content"></div>
+  </dialog>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>

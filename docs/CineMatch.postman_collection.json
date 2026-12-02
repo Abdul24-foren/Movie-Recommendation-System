@@ -1,0 +1,91 @@
+{
+  "info": {
+    "name": "CineMatch Movie Recommendation API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000"
+    }
+  ],
+  "item": [
+    {
+      "name": "API status",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/"
+      }
+    },
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/health"
+      }
+    },
+    {
+      "name": "All movies",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/movies"
+      }
+    },
+    {
+      "name": "Movie by ID",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/movie/1"
+      }
+    },
+    {
+      "name": "Recommend by genre",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/recommend/Drama"
+      }
+    },
+    {
+      "name": "Search movies",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/search?q=matrix"
+      }
+    },
+    {
+      "name": "Available genres",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/genres"
+      }
+    },
+    {
+      "name": "Top rated",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/top-rated?limit=10"
+      }
+    },
+    {
+      "name": "Invalid movie ID (404)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/movie/99999"
+      }
+    },
+    {
+      "name": "Invalid genre (404)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/recommend/unknown-genre"
+      }
+    },
+    {
+      "name": "Missing search query (400)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/search"
+      }
+    }
+  ]
+}

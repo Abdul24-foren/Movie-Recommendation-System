@@ -1,0 +1,374 @@
+[
+  {
+    "id": 1,
+    "title": "The Shawshank Redemption",
+    "genre": [
+      "Drama"
+    ],
+    "rating": 9.3,
+    "release_year": 1994,
+    "description": "A banker is sentenced to life in prison and finds hope through friendship.",
+    "poster_url": "https://image.tmdb.org/t/p/w500/q6y0Go1tsGEsmtFryDOJo3dEmqu.jpg"
+  },
+  {
+    "id": 2,
+    "title": "The Godfather",
+    "genre": [
+      "Crime",
+      "Drama"
+    ],
+    "rating": 9.2,
+    "release_year": 1972,
+    "description": "The aging patriarch of a crime dynasty transfers control to his reluctant son.",
+    "poster_url": "https://image.tmdb.org/t/p/w500/3bhkrj58Vtu7enYsRolD1fZdja1.jpg"
+  },
+  {
+    "id": 3,
+    "title": "The Dark Knight",
+    "genre": [
+      "Action",
+      "Crime",
+      "Drama"
+    ],
+    "rating": 9.0,
+    "release_year": 2008,
+    "description": "Batman faces a criminal mastermind who plunges Gotham into chaos.",
+    "poster_url": "https://image.tmdb.org/t/p/w500/qJ2tW6WMUDux911r6m7haRef0WH.jpg"
+  },
+  {
+    "id": 4,
+    "title": "Pulp Fiction",
+    "genre": [
+      "Crime",
+      "Drama"
+    ],
+    "rating": 8.9,
+    "release_year": 1994,
+    "description": "Interconnected stories of crime in Los Angeles unfold with dark humor.",
+    "poster_url": "https://image.tmdb.org/t/p/w500/d5iIlFn5s0ImszYzBPb8JPIfbXD.jpg"
+  },
+  {
+    "id": 5,
+    "title": "Forrest Gump",
+    "genre": [
+      "Drama",
+      "Romance"
+    ],
+    "rating": 8.8,
+    "release_year": 1994,
+    "description": "A kind-hearted man witnesses defining moments in American history.",
+    "poster_url": "https://image.tmdb.org/t/p/w500/arw2vcBveWOVZr6pxd9XTd1TdQa.jpg"
+  },
+  {
+    "id": 6,
+    "title": "Inception",
+    "genre": [
+      "Action",
+      "Sci-Fi",
+      "Thriller"
+    ],
+    "rating": 8.8,
+    "release_year": 2010,
+    "description": "A skilled thief enters dreams to steal secrets and plant an idea.",
+    "poster_url": "https://image.tmdb.org/t/p/w500/oYuLEt3zVCKq57qu2F8dT7NIa6f.jpg"
+  },
+  {
+    "id": 7,
+    "title": "The Matrix",
+    "genre": [
+      "Action",
+      "Sci-Fi"
+    ],
+    "rating": 8.7,
+    "release_year": 1999,
+    "description": "A hacker discovers reality is a simulated world controlled by machines.",
+    "poster_url": "https://image.tmdb.org/t/p/w500/f89U3ADr1oiB1s9GkdPOEpXUk5H.jpg"
+  },
+  {
+    "id": 8,
+    "title": "Goodfellas",
+    "genre": [
+      "Crime",
+      "Drama"
+    ],
+    "rating": 8.7,
+    "release_year": 1990,
+    "description": "The rise and fall of a young man in the mob.",
+    "poster_url": "https://image.tmdb.org/t/p/w500/aKuFiU82s5ISJpGZp7YkIr3kCUd.jpg"
+  },
+  {
+    "id": 9,
+    "title": "Interstellar",
+    "genre": [
+      "Adventure",
+      "Drama",
+      "Sci-Fi"
+    ],
+    "rating": 8.7,
+    "release_year": 2014,
+    "description": "Explorers travel beyond this galaxy to secure humanity's future.",
+    "poster_url": "https://image.tmdb.org/t/p/w500/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg"
+  },
+  {
+    "id": 10,
+    "title": "Parasite",
+    "genre": [
+      "Drama",
+      "Thriller"
+    ],
+    "rating": 8.5,
+    "release_year": 2019,
+    "description": "A poor family schemes to become employed by a wealthy household.",
+    "poster_url": "https://image.tmdb.org/t/p/w500/7IiTTgloJzvGI1TAYymCfbfl3vT.jpg"
+  },
+  {
+    "id": 11,
+    "title": "Spirited Away",
+    "genre": [
+      "Animation",
+      "Adventure",
+      "Family"
+    ],
+    "rating": 8.6,
+    "release_year": 2001,
+    "description": "A young girl enters a spirit world and must find her way home.",
+    "poster_url": "https://image.tmdb.org/t/p/w500/39wmItIWsg5sZMyRUHLkWBcuVCM.jpg"
+  },
+  {
+    "id": 12,
+    "title": "Coco",
+    "genre": [
+      "Animation",
+      "Adventure",
+      "Family"
+    ],
+    "rating": 8.4,
+    "release_year": 2017,
+    "description": "A boy journeys to the Land of the Dead to uncover his family's story.",
+    "poster_url": "https://image.tmdb.org/t/p/w500/gGEsBPAijhVUFoiNpg1cz9IV0KK.jpg"
+  },
+  {
+    "id": 13,
+    "title": "Toy Story",
+    "genre": [
+      "Animation",
+      "Comedy",
+      "Family"
+    ],
+    "rating": 8.3,
+    "release_year": 1995,
+    "description": "Toys come to life when humans are not around.",
+    "poster_url": "https://image.tmdb.org/t/p/w500/u2o9g4jQ3K4f3F4f3F4f3F4f3F4.jpg"
+  },
+  {
+    "id": 14,
+    "title": "The Grand Budapest Hotel",
+    "genre": [
+      "Comedy",
+      "Adventure"
+    ],
+    "rating": 8.1,
+    "release_year": 2014,
+    "description": "A concierge and his protégé become caught in a mystery.",
+    "poster_url": "https://image.tmdb.org/t/p/w500/eWdyYQreja6JGCzqHWXpWHDrrPo.jpg"
+  },
+  {
+    "id": 15,
+    "title": "Superbad",
+    "genre": [
+      "Comedy"
+    ],
+    "rating": 7.6,
+    "release_year": 2007,
+    "description": "Two high-school friends try to make the most of one wild night.",
+    "poster_url": "https://image.tmdb.org/t/p/w500/ek8e8txUyUwd2BNqj6lFEerJfbq.jpg"
+  },
+  {
+    "id": 16,
+    "title": "La La Land",
+    "genre": [
+      "Drama",
+      "Music",
+      "Romance"
+    ],
+    "rating": 8.0,
+    "release_year": 2016,
+    "description": "An aspiring actress and a jazz musician fall in love in Los Angeles.",
+    "poster_url": "https://image.tmdb.org/t/p/w500/uDO8zWDhfWwoFdKS4fzkuj2B4L.jpg"
+  },
+  {
+    "id": 17,
+    "title": "The Notebook",
+    "genre": [
+      "Drama",
+      "Romance"
+    ],
+    "rating": 7.8,
+    "release_year": 2004,
+    "description": "A lifelong love story is recalled through an old notebook.",
+    "poster_url": "https://image.tmdb.org/t/p/w500/rSq6iV6eV2Lw2R5V0v4f0v4f0v4.jpg"
+  },
+  {
+    "id": 18,
+    "title": "Titanic",
+    "genre": [
+      "Drama",
+      "Romance"
+    ],
+    "rating": 7.9,
+    "release_year": 1997,
+    "description": "A romance blossoms aboard the ill-fated RMS Titanic.",
+    "poster_url": "https://image.tmdb.org/t/p/w500/9xjZS2rlVxm8SFx8kPC3aIGCOYQ.jpg"
+  },
+  {
+    "id": 19,
+    "title": "Get Out",
+    "genre": [
+      "Horror",
+      "Mystery",
+      "Thriller"
+    ],
+    "rating": 7.8,
+    "release_year": 2017,
+    "description": "A visit to his girlfriend's family reveals a disturbing secret.",
+    "poster_url": "https://image.tmdb.org/t/p/w500/tFXcEccSQMf3lfhfXKSU9iRBpa3.jpg"
+  },
+  {
+    "id": 20,
+    "title": "A Quiet Place",
+    "genre": [
+      "Horror",
+      "Thriller"
+    ],
+    "rating": 7.5,
+    "release_year": 2018,
+    "description": "A family must live in silence to survive mysterious creatures.",
+    "poster_url": "https://image.tmdb.org/t/p/w500/nAU74GmpUk7t5ohi5awFNJ8pxr.jpg"
+  },
+  {
+    "id": 21,
+    "title": "The Conjuring",
+    "genre": [
+      "Horror",
+      "Mystery"
+    ],
+    "rating": 7.5,
+    "release_year": 2013,
+    "description": "Paranormal investigators help a family terrorized by a dark presence.",
+    "poster_url": "https://image.tmdb.org/t/p/w500/wVYREutTvI2tmxr6ucs5a9k4T5.jpg"
+  },
+  {
+    "id": 22,
+    "title": "Mad Max: Fury Road",
+    "genre": [
+      "Action",
+      "Adventure"
+    ],
+    "rating": 8.1,
+    "release_year": 2015,
+    "description": "A road warrior helps rebels escape across a brutal wasteland.",
+    "poster_url": "https://image.tmdb.org/t/p/w500/8tZYtuWezp8JbcsvHYO0O46tFbo.jpg"
+  },
+  {
+    "id": 23,
+    "title": "Gladiator",
+    "genre": [
+      "Action",
+      "Drama"
+    ],
+    "rating": 8.5,
+    "release_year": 2000,
+    "description": "A betrayed Roman general seeks justice in the arena.",
+    "poster_url": "https://image.tmdb.org/t/p/w500/ty8TGRuvJLPUmAR1H1nRIsgwvim.jpg"
+  },
+  {
+    "id": 24,
+    "title": "Spider-Man: Into the Spider-Verse",
+    "genre": [
+      "Action",
+      "Animation",
+      "Adventure"
+    ],
+    "rating": 8.4,
+    "release_year": 2018,
+    "description": "Miles Morales discovers a multiverse of Spider heroes.",
+    "poster_url": "https://image.tmdb.org/t/p/w500/iiZZdoQBEYBv6id8su7ImL0oCbD.jpg"
+  },
+  {
+    "id": 25,
+    "title": "The Martian",
+    "genre": [
+      "Adventure",
+      "Drama",
+      "Sci-Fi"
+    ],
+    "rating": 8.0,
+    "release_year": 2015,
+    "description": "An astronaut fights to survive alone on Mars.",
+    "poster_url": "https://image.tmdb.org/t/p/w500/5aGhaIH3QO2mF7Wk2X7v0Q8fV2.jpg"
+  },
+  {
+    "id": 26,
+    "title": "Knives Out",
+    "genre": [
+      "Comedy",
+      "Crime",
+      "Mystery"
+    ],
+    "rating": 7.9,
+    "release_year": 2019,
+    "description": "A detective investigates the death of a wealthy crime novelist.",
+    "poster_url": "https://image.tmdb.org/t/p/w500/pThyQovXQrw2m0s9x82twj48Jq4.jpg"
+  },
+  {
+    "id": 27,
+    "title": "Whiplash",
+    "genre": [
+      "Drama",
+      "Music"
+    ],
+    "rating": 8.5,
+    "release_year": 2014,
+    "description": "A young drummer faces an intense instructor at a music conservatory.",
+    "poster_url": "https://image.tmdb.org/t/p/w500/7fn624j5lj3xTme2SgiLCeuedmO.jpg"
+  },
+  {
+    "id": 28,
+    "title": "Your Name",
+    "genre": [
+      "Animation",
+      "Drama",
+      "Romance"
+    ],
+    "rating": 8.4,
+    "release_year": 2016,
+    "description": "Two teenagers mysteriously begin swapping bodies across distance.",
+    "poster_url": "https://image.tmdb.org/t/p/w500/q719jXXEzOoYaps6uod8t5pXgQ.jpg"
+  },
+  {
+    "id": 29,
+    "title": "Dune: Part Two",
+    "genre": [
+      "Action",
+      "Adventure",
+      "Sci-Fi"
+    ],
+    "rating": 8.5,
+    "release_year": 2024,
+    "description": "Paul Atreides unites with the Fremen while seeking revenge.",
+    "poster_url": "https://image.tmdb.org/t/p/w500/1pdfLvkbY9ohJlCjQH2CZjjYVvJ.jpg"
+  },
+  {
+    "id": 30,
+    "title": "Everything Everywhere All at Once",
+    "genre": [
+      "Action",
+      "Adventure",
+      "Comedy"
+    ],
+    "rating": 7.8,
+    "release_year": 2022,
+    "description": "An exhausted laundromat owner becomes the key to the multiverse.",
+    "poster_url": "https://image.tmdb.org/t/p/w500/w3LxiVYdWWRvEVdn5RYq6jIqkb1.jpg"
+  }
+]

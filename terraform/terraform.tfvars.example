@@ -1,0 +1,6 @@
+aws_region               = "ap-south-1"
+key_name                 = "replace-with-existing-keypair"
+allowed_ssh_cidr          = "203.0.113.10/32"
+app_port                  = 8080
+dockerhub_image           = "your-user/movie-recommendation-backend:latest"
+dockerhub_frontend_image  = "your-user/movie-recommendation-frontend:latest"
