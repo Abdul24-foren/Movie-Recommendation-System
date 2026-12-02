@@ -1,6 +1,6 @@
 (() => {
   "use strict";
-  const API_BASE = "http://127.0.0.1:5000";
+  const API_BASE = "https://movie-recommendation-backend-msrs.onrender.com";
   const $ = (selector) => document.querySelector(selector);
   const grid = $("#movie-grid"), topGrid = $("#top-grid"), genreList = $("#genre-list");
   const dialog = $("#movie-dialog");
