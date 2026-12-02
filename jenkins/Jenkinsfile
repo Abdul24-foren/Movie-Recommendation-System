@@ -91,7 +91,11 @@ pipeline {
                         usernameVariable: 'DOCKERHUB_USER',
                         passwordVariable: 'DOCKERHUB_TOKEN'
                     )
-                ]) {
+                ])
+                echo "Credential username: ${env.DOCKERHUB_USER}"
+echo "Credential token present: ${env.DOCKERHUB_TOKEN ? 'YES' : 'NO'}"
+echo "Credential token length: ${env.DOCKERHUB_TOKEN?.length() ?: 0}" 
+                {
                     powershell '''
                         $ErrorActionPreference = "Stop"
 
