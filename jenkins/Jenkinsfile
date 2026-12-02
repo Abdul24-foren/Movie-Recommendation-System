@@ -120,6 +120,8 @@ stage('6. Docker Hub Login and Push') {
 
                 docker logout
             '''
-        }
+                }
+    }
+}
     }
 }
