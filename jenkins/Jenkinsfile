@@ -17,6 +17,7 @@ pipeline {
 
     stages {
 
+        // STAGE 1: GITHUB CHECKOUT
         stage('1. GitHub Checkout') {
             steps {
                 echo 'Downloading source code from GitHub...'
@@ -24,6 +25,7 @@ pipeline {
             }
         }
 
+        // STAGE 2: PYTHON SETUP
         stage('2. Python Setup') {
             steps {
                 echo 'Creating Python virtual environment...'
@@ -45,42 +47,52 @@ pipeline {
             }
         }
 
+        // STAGE 3: AUTOMATED TESTING
         stage('3. Automated Testing') {
             steps {
                 echo 'Executing pytest test cases...'
 
                 bat '''
                     @echo off
+
                     ".venv-ci\\Scripts\\python.exe" -m pytest -v backend/tests
+
                     if errorlevel 1 exit /b 1
                 '''
             }
         }
 
+        // STAGE 4: BACKEND DOCKER BUILD
         stage('4. Backend Docker Build') {
             steps {
                 echo 'Building Flask backend image...'
 
                 bat '''
                     @echo off
+
                     docker build -t "%BACKEND_IMAGE%:%BUILD_NUMBER%" -t "%BACKEND_IMAGE%:latest" ./backend
+
                     if errorlevel 1 exit /b 1
                 '''
             }
         }
 
+        // STAGE 5: FRONTEND DOCKER BUILD
         stage('5. Frontend Docker Build') {
             steps {
                 echo 'Building Nginx frontend image...'
 
                 bat '''
                     @echo off
+
                     docker build -f frontend/Dockerfile -t "%FRONTEND_IMAGE%:%BUILD_NUMBER%" -t "%FRONTEND_IMAGE%:latest" .
+
                     if errorlevel 1 exit /b 1
                 '''
             }
         }
 
+        // STAGE 6: DOCKER HUB LOGIN AND PUSH
         stage('6. Docker Hub Login and Push') {
             steps {
                 echo 'Logging in to Docker Hub...'
@@ -91,13 +103,17 @@ pipeline {
                         usernameVariable: 'DOCKERHUB_USER',
                         passwordVariable: 'DOCKERHUB_TOKEN'
                     )
-                ])
-                echo "Credential username: ${env.DOCKERHUB_USER}"
-echo "Credential token present: ${env.DOCKERHUB_TOKEN ? 'YES' : 'NO'}"
-echo "Credential token length: ${env.DOCKERHUB_TOKEN?.length() ?: 0}" 
-                {
+                ]) {
+
+                    // TEMPORARY CREDENTIAL DIAGNOSTICS
+                    echo "Credential username: ${env.DOCKERHUB_USER}"
+                    echo "Credential token present: ${env.DOCKERHUB_TOKEN ? 'YES' : 'NO'}"
+                    echo "Credential token length: ${env.DOCKERHUB_TOKEN?.length() ?: 0}"
+
                     powershell '''
                         $ErrorActionPreference = "Stop"
+
+                        Write-Host "Authenticating with Docker Hub..."
 
                         $env:DOCKERHUB_TOKEN |
                             docker login --username $env:DOCKERHUB_USER --password-stdin
@@ -108,26 +124,44 @@ echo "Credential token length: ${env.DOCKERHUB_TOKEN?.length() ?: 0}"
 
                         Write-Host "Docker Hub login successful"
 
+                        Write-Host "Pushing backend version image..."
                         docker push "$env:BACKEND_IMAGE`:$env:BUILD_NUMBER"
-                        if ($LASTEXITCODE -ne 0) { throw "Backend version push failed" }
 
+                        if ($LASTEXITCODE -ne 0) {
+                            throw "Backend version push failed"
+                        }
+
+                        Write-Host "Pushing backend latest image..."
                         docker push "$env:BACKEND_IMAGE`:latest"
-                        if ($LASTEXITCODE -ne 0) { throw "Backend latest push failed" }
 
+                        if ($LASTEXITCODE -ne 0) {
+                            throw "Backend latest push failed"
+                        }
+
+                        Write-Host "Pushing frontend version image..."
                         docker push "$env:FRONTEND_IMAGE`:$env:BUILD_NUMBER"
-                        if ($LASTEXITCODE -ne 0) { throw "Frontend version push failed" }
 
+                        if ($LASTEXITCODE -ne 0) {
+                            throw "Frontend version push failed"
+                        }
+
+                        Write-Host "Pushing frontend latest image..."
                         docker push "$env:FRONTEND_IMAGE`:latest"
-                        if ($LASTEXITCODE -ne 0) { throw "Frontend latest push failed" }
+
+                        if ($LASTEXITCODE -ne 0) {
+                            throw "Frontend latest push failed"
+                        }
 
                         docker logout
-                        Write-Host "Both Docker images pushed successfully"
+
+                        Write-Host "Both Docker images pushed successfully!"
                     '''
                 }
             }
         }
     }
 
+    // POST BUILD ACTIONS
     post {
         success {
             echo 'SUCCESS: All stages completed. Docker images pushed to Docker Hub.'
