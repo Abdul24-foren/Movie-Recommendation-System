@@ -11,8 +11,8 @@ pipeline {
     environment {
         PYTHON_EXE = 'C:/Users/ABMun/AppData/Local/Programs/Python/Python312/python.exe'
 
-        BACKEND_IMAGE = 'abdullathip24/movie-recommendation-backend'
-        FRONTEND_IMAGE = 'abdullathip24/movie-recommendation-frontend'
+        BACKEND_IMAGE = 'Abdullathip24/movie-recommendation-backend'
+        FRONTEND_IMAGE = 'Abdullathip24/movie-recommendation-frontend'
     }
 
     stages {
