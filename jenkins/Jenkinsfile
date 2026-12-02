@@ -113,33 +113,28 @@ pipeline {
                         # Locate Docker executable
                         $dockerPath = (Get-Command docker.exe -ErrorAction Stop).Source
 
-                        # Create Docker process
+                        # Configure Docker login process
                         $processInfo = New-Object System.Diagnostics.ProcessStartInfo
 
                         $processInfo.FileName = $dockerPath
                         $processInfo.Arguments = "login --username `"$env:DOCKERHUB_USER`" --password-stdin"
-
                         $processInfo.UseShellExecute = $false
                         $processInfo.RedirectStandardInput = $true
 
-                        # Use UTF-8 without BOM for standard input
-                        $processInfo.StandardInputEncoding = New-Object System.Text.UTF8Encoding($false)
-
+                        # Start Docker process
                         $process = New-Object System.Diagnostics.Process
                         $process.StartInfo = $processInfo
 
-                        # Start Docker login
                         $started = $process.Start()
 
                         if (-not $started) {
                             throw "Unable to start Docker login process"
                         }
 
-                        # Send token through standard input
+                        # Send token securely through standard input
                         $process.StandardInput.WriteLine($env:DOCKERHUB_TOKEN)
                         $process.StandardInput.Close()
 
-                        # Wait for authentication
                         $process.WaitForExit()
 
                         if ($process.ExitCode -ne 0) {
@@ -148,7 +143,7 @@ pipeline {
 
                         Write-Host "Docker Hub login successful!"
 
-                        # PUSH BACKEND IMAGE
+                        # PUSH BACKEND VERSION
                         Write-Host "Pushing backend version image..."
 
                         docker push "$env:BACKEND_IMAGE`:$env:BUILD_NUMBER"
@@ -157,6 +152,7 @@ pipeline {
                             throw "Backend version image push failed"
                         }
 
+                        # PUSH BACKEND LATEST
                         Write-Host "Pushing backend latest image..."
 
                         docker push "$env:BACKEND_IMAGE`:latest"
@@ -165,7 +161,7 @@ pipeline {
                             throw "Backend latest image push failed"
                         }
 
-                        # PUSH FRONTEND IMAGE
+                        # PUSH FRONTEND VERSION
                         Write-Host "Pushing frontend version image..."
 
                         docker push "$env:FRONTEND_IMAGE`:$env:BUILD_NUMBER"
@@ -174,6 +170,7 @@ pipeline {
                             throw "Frontend version image push failed"
                         }
 
+                        # PUSH FRONTEND LATEST
                         Write-Host "Pushing frontend latest image..."
 
                         docker push "$env:FRONTEND_IMAGE`:latest"
