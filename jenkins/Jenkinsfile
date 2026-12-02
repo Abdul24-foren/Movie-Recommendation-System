@@ -108,83 +108,107 @@ pipeline {
                     powershell '''
                         $ErrorActionPreference = "Stop"
 
-                        Write-Host "Authenticating with Docker Hub..."
+                        $dockerConfig = Join-Path $env:WORKSPACE ".docker-ci"
+                        $tokenFile = Join-Path $env:TEMP "docker-token-$env:BUILD_NUMBER.txt"
 
-                        # Locate Docker executable
-                        $dockerPath = (Get-Command docker.exe -ErrorAction Stop).Source
+                        try {
+                            Write-Host "Preparing isolated Docker configuration..."
 
-                        # Configure Docker login process
-                        $processInfo = New-Object System.Diagnostics.ProcessStartInfo
+                            # Use a clean Docker configuration
+                            $env:DOCKER_CONFIG = $dockerConfig
 
-                        $processInfo.FileName = $dockerPath
-                        $processInfo.Arguments = "login --username `"$env:DOCKERHUB_USER`" --password-stdin"
-                        $processInfo.UseShellExecute = $false
-                        $processInfo.RedirectStandardInput = $true
+                            if (Test-Path $dockerConfig) {
+                                Remove-Item $dockerConfig -Recurse -Force
+                            }
 
-                        # Start Docker process
-                        $process = New-Object System.Diagnostics.Process
-                        $process.StartInfo = $processInfo
+                            New-Item -ItemType Directory -Path $dockerConfig -Force | Out-Null
 
-                        $started = $process.Start()
+                            # Write token as UTF-8 without BOM
+                            $utf8 = New-Object System.Text.UTF8Encoding($false)
 
-                        if (-not $started) {
-                            throw "Unable to start Docker login process"
+                            [System.IO.File]::WriteAllText(
+                                $tokenFile,
+                                $env:DOCKERHUB_TOKEN + "`n",
+                                $utf8
+                            )
+
+                            Write-Host "Authenticating with Docker Hub..."
+
+                            $dockerPath = (Get-Command docker.exe -ErrorAction Stop).Source
+
+                            # Docker login using redirected standard input
+                            $login = Start-Process `
+                                -FilePath $dockerPath `
+                                -ArgumentList @(
+                                    "login",
+                                    "--username",
+                                    $env:DOCKERHUB_USER,
+                                    "--password-stdin"
+                                ) `
+                                -RedirectStandardInput $tokenFile `
+                                -NoNewWindow `
+                                -Wait `
+                                -PassThru
+
+                            if ($login.ExitCode -ne 0) {
+                                throw "Docker Hub authentication failed"
+                            }
+
+                            Write-Host "Docker Hub login successful!"
+
+                            # PUSH BACKEND VERSION
+                            Write-Host "Pushing backend version image..."
+
+                            docker push "$env:BACKEND_IMAGE`:$env:BUILD_NUMBER"
+
+                            if ($LASTEXITCODE -ne 0) {
+                                throw "Backend version push failed"
+                            }
+
+                            # PUSH BACKEND LATEST
+                            Write-Host "Pushing backend latest image..."
+
+                            docker push "$env:BACKEND_IMAGE`:latest"
+
+                            if ($LASTEXITCODE -ne 0) {
+                                throw "Backend latest push failed"
+                            }
+
+                            # PUSH FRONTEND VERSION
+                            Write-Host "Pushing frontend version image..."
+
+                            docker push "$env:FRONTEND_IMAGE`:$env:BUILD_NUMBER"
+
+                            if ($LASTEXITCODE -ne 0) {
+                                throw "Frontend version push failed"
+                            }
+
+                            # PUSH FRONTEND LATEST
+                            Write-Host "Pushing frontend latest image..."
+
+                            docker push "$env:FRONTEND_IMAGE`:latest"
+
+                            if ($LASTEXITCODE -ne 0) {
+                                throw "Frontend latest push failed"
+                            }
+
+                            Write-Host "Both Docker images pushed successfully!"
+
                         }
+                        finally {
 
-                        # Send token securely through standard input
-                        $process.StandardInput.WriteLine($env:DOCKERHUB_TOKEN)
-                        $process.StandardInput.Close()
+                            # Remove temporary token file
+                            if (Test-Path $tokenFile) {
+                                Remove-Item $tokenFile -Force
+                            }
 
-                        $process.WaitForExit()
+                            # Remove temporary Docker credentials
+                            if (Test-Path $dockerConfig) {
+                                Remove-Item $dockerConfig -Recurse -Force
+                            }
 
-                        if ($process.ExitCode -ne 0) {
-                            throw "Docker Hub authentication failed"
+                            Write-Host "Temporary Docker credentials cleaned up."
                         }
-
-                        Write-Host "Docker Hub login successful!"
-
-                        # PUSH BACKEND VERSION
-                        Write-Host "Pushing backend version image..."
-
-                        docker push "$env:BACKEND_IMAGE`:$env:BUILD_NUMBER"
-
-                        if ($LASTEXITCODE -ne 0) {
-                            throw "Backend version image push failed"
-                        }
-
-                        # PUSH BACKEND LATEST
-                        Write-Host "Pushing backend latest image..."
-
-                        docker push "$env:BACKEND_IMAGE`:latest"
-
-                        if ($LASTEXITCODE -ne 0) {
-                            throw "Backend latest image push failed"
-                        }
-
-                        # PUSH FRONTEND VERSION
-                        Write-Host "Pushing frontend version image..."
-
-                        docker push "$env:FRONTEND_IMAGE`:$env:BUILD_NUMBER"
-
-                        if ($LASTEXITCODE -ne 0) {
-                            throw "Frontend version image push failed"
-                        }
-
-                        # PUSH FRONTEND LATEST
-                        Write-Host "Pushing frontend latest image..."
-
-                        docker push "$env:FRONTEND_IMAGE`:latest"
-
-                        if ($LASTEXITCODE -ne 0) {
-                            throw "Frontend latest image push failed"
-                        }
-
-                        Write-Host "Both Docker images pushed successfully!"
-
-                        # LOGOUT
-                        docker logout
-
-                        Write-Host "Docker Hub logout completed."
                     '''
                 }
             }
